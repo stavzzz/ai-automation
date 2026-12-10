@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что в ИИ-ВИЗАЦИИ можно отдать ИИ-агенту</title>
+<meta name="description" content="Семь рутинных задач онлайн-школы ИИ-ВИЗАЦИЯ, которые может взять на себя ИИ-агент, и как измерить экономию времени.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2323ff;
+    --pink: #ff3ea5;
+    --sun: #ffe500;
+    --white: #ffffff;
+    --ink: #10104a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--blue); color: var(--white); font: 400 18px/1.55 "Golos Text", system-ui, sans-serif; overflow-x: hidden; }
+  :focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: min(100vh, 980px); display: flex; flex-direction: column; justify-content: space-between; padding: 32px 0 0; overflow: hidden; }
+  .brand { font: 900 18px/1 "Unbounded", sans-serif; color: var(--sun); margin: 0; }
+  h1 {
+    font: 900 clamp(48px, 10.5vw, 168px)/0.9 "Unbounded", sans-serif;
+    letter-spacing: -0.04em; margin: 40px 0 0; position: relative; z-index: 2;
+  }
+  h1 .line { display: block; }
+  h1 .l2 { color: var(--sun); transform: translateX(6vw); }
+  h1 .l3 { -webkit-text-stroke: 3px var(--white); color: transparent; }
+  .hero-text { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 40px 0 48px; position: relative; z-index: 2; }
+  .hero-text p { margin: 0; max-width: 46ch; font-size: 19px; }
+  .hero-text .note { background: var(--sun); color: var(--ink); padding: 18px 22px; font-weight: 600; transform: rotate(-1.5deg); align-self: start; box-shadow: 8px 8px 0 var(--pink); }
+
+  .burst {
+    position: absolute; right: -60px; top: 70px; width: clamp(220px, 32vw, 460px); aspect-ratio: 1; z-index: 1;
+    background: var(--pink);
+    clip-path: polygon(50% 0%, 61% 18%, 82% 7%, 80% 30%, 100% 33%, 86% 50%, 100% 67%, 80% 70%, 82% 93%, 61% 82%, 50% 100%, 39% 82%, 18% 93%, 20% 70%, 0% 67%, 14% 50%, 0% 33%, 20% 30%, 18% 7%, 39% 18%);
+    display: grid; place-items: center; text-align: center;
+    animation: spin 40s linear infinite;
+  }
+  .burst span { font: 900 clamp(20px, 3vw, 40px)/1 "Unbounded", sans-serif; color: var(--white); transform: rotate(-12deg); padding: 0 20%; }
+  @keyframes spin { to { rotate: 360deg; } }
+
+  /* Ticker of crossed-out routines */
+  .ticker { background: var(--sun); color: var(--ink); border-block: 4px solid var(--ink); overflow: hidden; transform: rotate(-2deg); margin: 0 -40px 40px; position: relative; z-index: 3; }
+  .ticker ul { display: flex; gap: 48px; width: max-content; list-style: none; margin: 0; padding: 18px 0; animation: run 28s linear infinite; }
+  .ticker li { font: 700 clamp(22px, 3vw, 40px)/1 "Unbounded", sans-serif; white-space: nowrap; text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 6px; }
+  .ticker li::after { content: "✶"; margin-left: 48px; color: var(--pink); text-decoration: none; display: inline-block; }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* ---------- Ideas ---------- */
+  .ideas-title { font: 900 clamp(36px, 6vw, 88px)/0.95 "Unbounded", sans-serif; letter-spacing: -0.03em; margin: 80px 0 48px; max-width: 14ch; }
+  .idea { position: relative; padding: 56px 0; border-top: 4px solid currentColor; }
+  .idea:nth-of-type(3n+1) { background: var(--blue); color: var(--white); }
+  .idea:nth-of-type(3n+2) { background: var(--pink); color: var(--ink); }
+  .idea:nth-of-type(3n)   { background: var(--sun); color: var(--ink); }
+  .idea .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 56px; align-items: start; }
+  .idea h3 { font: 900 clamp(32px, 5vw, 72px)/0.95 "Unbounded", sans-serif; letter-spacing: -0.03em; margin: 0 0 20px; grid-column: 1 / -1; max-width: 16ch; }
+  .was { font-size: 20px; margin: 0; opacity: .9; }
+  .was s { text-decoration-thickness: 3px; }
+  .agent { font-size: 21px; font-weight: 600; margin: 0; }
+  .agent-tag { display: inline-block; font: 700 14px/1 "Unbounded", sans-serif; padding: 8px 12px; margin-bottom: 12px; background: var(--ink); color: var(--sun); }
+  .stamp {
+    grid-column: 2; justify-self: start;
+    border: 4px dashed currentColor; padding: 16px 20px; transform: rotate(3deg); max-width: 380px;
+  }
+  .stamp strong { display: block; font: 900 22px/1.1 "Unbounded", sans-serif; margin-bottom: 6px; }
+  .stamp p { margin: 0; font-size: 16px; }
+  .stamp .blank { display: block; margin-top: 12px; border-bottom: 3px solid currentColor; height: 26px; font-size: 14px; }
+  .live { display: inline-block; margin-top: 14px; font: 700 15px/1 "Unbounded", sans-serif; background: var(--ink); color: var(--sun); padding: 10px 14px; transform: rotate(-3deg); }
+
+  /* ---------- Method ---------- */
+  .method { background: var(--ink); color: var(--white); padding: 96px 0; }
+  .method h2 { font: 900 clamp(36px, 6vw, 88px)/0.95 "Unbounded", sans-serif; letter-spacing: -0.03em; margin: 0 0 24px; }
+  .method .intro { max-width: 52ch; margin: 0 0 56px; font-size: 19px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
+  .steps li { counter-increment: s; border: 4px solid var(--sun); padding: 24px; font-size: 18px; }
+  .steps li::before { content: counter(s); display: block; font: 900 72px/1 "Unbounded", sans-serif; color: var(--sun); margin-bottom: 16px; }
+  .steps li:nth-child(2) { border-color: var(--pink); transform: translateY(24px); }
+  .steps li:nth-child(2)::before { color: var(--pink); }
+  .steps li:nth-child(3) { transform: translateY(48px); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 64px 0 40px; font-size: 15px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 820px) {
+    .hero { min-height: auto; }
+    .hero-text { grid-template-columns: 1fr; }
+    .burst { top: 6px; right: -12px; width: 150px; } .burst span { font-size: 17px; }
+    .idea .wrap { grid-template-columns: 1fr; }
+    .stamp { grid-column: 1; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li:nth-child(n) { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .burst, .ticker ul { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">ИИ-ВИЗАЦИЯ</p>
+    <h1 aria-label="Семь рутин, которые можно отдать ИИ-агенту">
+      <span class="line" aria-hidden="true">Семь рутин,</span>
+      <span class="line l2" aria-hidden="true">которые можно</span>
+      <span class="line l3" aria-hidden="true">отдать агенту</span>
+    </h1>
+    <div class="hero-text">
+      <p>ИИ-ВИЗАЦИЯ учит предпринимателей, руководителей и команды применять ИИ в ежедневной работе. На этой странице мы применяем тот же подход к себе: какие повторяющиеся задачи школы может взять агент.</p>
+      <p class="note">Цифр экономии здесь нет: мы их ещё не измеряли. Для каждой задачи указано, какое время засечь, чтобы посчитать результат.</p>
+    </div>
+  </div>
+  <div class="burst" aria-hidden="true"><span>минус рутина</span></div>
+  <div class="ticker" aria-label="Рутины, которые уходят к агенту">
+    <ul>
+      <li>разбор заявок</li><li>сборка предложений</li><li>чтение анкет</li><li>протоколы созвонов</li><li>чаты потоков</li><li>одинаковые вопросы учеников</li><li>вёрстка уроков</li>
+      <li aria-hidden="true">разбор заявок</li><li aria-hidden="true">сборка предложений</li><li aria-hidden="true">чтение анкет</li><li aria-hidden="true">протоколы созвонов</li><li aria-hidden="true">чаты потоков</li><li aria-hidden="true">одинаковые вопросы учеников</li><li aria-hidden="true">вёрстка уроков</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap"><h2 class="ideas-title">Что уходит и что делает агент</h2></div>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Входящие заявки</h3>
+      <div>
+        <p class="was"><s>Заявки приходят из Telegram, Instagram, с лендингов и конференций, и их разбирают вручную.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Собирает заявки в одну таблицу, отмечает канал и вопрос человека, готовит черновик первого ответа.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько минут уходит на одну заявку и сколько заявок приходит за неделю.</p><span class="blank">минут на заявку:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Коммерческие предложения</h3>
+      <div>
+        <p class="was"><s>Предложение и сопроводительное письмо каждый раз собирают заново под клиента.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Берёт расшифровку звонка с клиентом и готовит черновик предложения — сайтом, документом или презентацией — и письмо к нему. Человек проверяет и отправляет.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько часов проходит от звонка до отправки одного предложения.</p><span class="blank">часов на предложение:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Анкеты на корпоративном обучении</h3>
+      <div>
+        <p class="was"><s>Перед курсом и после него команда читает анкеты сотрудников и вручную сводит ответы.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Группирует ответы по ролям и отделам, подбирает примеры задач для программы, сравнивает анкеты «до» и «после» для отчёта руководству.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько времени уходит на разбор анкет одной группы.</p><span class="blank">часов на группу:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Протоколы и задачи после созвонов</h3>
+      <div>
+        <p class="was"><s>Нужно найти запись звонка, переслушать её, записать договорённости и раздать задачи.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Находит запись, пишет короткий протокол и список задач с ответственными.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько минут уходит на один созвон после его окончания и сколько созвонов в неделю.</p><span class="blank">минут на созвон:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Telegram-чаты потоков</h3>
+      <div>
+        <p class="was"><s>В чатах учеников надо отвечать, собирать домашние задания и напоминать о сроках.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Собирает домашние задания из чата в таблицу, напоминает о сроках и публикует анонсы занятий по расписанию.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько часов в неделю команда тратит на один чат потока.</p><span class="blank">часов в неделю:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Ответы ученикам</h3>
+      <div>
+        <p class="was"><s>Во время интенсива ученики задают много похожих вопросов по материалам.</s></p>
+        <span class="live">Уже работает частично</span>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">Бот-наставник отвечает на вопросы по материалам курса. Вопросы, где нужен человек, остаются преподавателю.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Какую долю вопросов бот закрывает сам и сколько времени команда тратит на остальные.</p><span class="blank">доля вопросов боту:</span></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div class="wrap">
+      <h3>Уроки и контент</h3>
+      <div>
+        <p class="was"><s>Уроки верстают вручную, посты и сценарии пишут с нуля.</s></p>
+      </div>
+      <div>
+        <span class="agent-tag">Агент</span>
+        <p class="agent">По заданию в текстовом файле собирает урок в виде веб-страницы и готовит черновики постов. Человек проверяет урок и проходит его глазами студента.</p>
+      </div>
+      <div class="stamp"><strong>Засечь</strong><p>Сколько часов уходит на один урок от задания до готовой версии.</p><span class="blank">часов на урок:</span></div>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title">Как посчитать экономию</h2>
+      <p class="intro">Мы так же отчитываемся перед корпоративными клиентами: сравниваем, как было до обучения и как стало после.</p>
+      <ol class="steps">
+        <li>Две недели записывайте, сколько времени уходит на задачу без агента.</li>
+        <li>Следующие две недели делайте ту же задачу с агентом и учитывайте время на проверку его работы.</li>
+        <li>Сравните две цифры и впишите разницу в строку «Засечь».</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Страница собрана с помощью Claude Code, декабрь 2026.</p></div>
+</footer>
+</body>
+</html>
